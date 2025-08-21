@@ -5,7 +5,7 @@ import { REQUEST_GET_SCHOOL } from "./actions";
 import { AxiosError } from "axios";
 
 export interface ISchoolState {
-  schoolData: IState<ISchool | null>;
+  schoolData: IState<ISchool[] | null>;
 }
 
 const initialState: ISchoolState = {

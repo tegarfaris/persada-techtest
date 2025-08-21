@@ -6,14 +6,24 @@ export interface IPost {
   thumbnail: string;
 }
 
+export interface IPath {
+  name: string;
+  path: string;
+}
+export interface IListPaths {
+  name: string;
+  paths: IPath[];
+}
 export interface INews {
+  endpoints: IListPaths[];
   success: boolean;
   message: string | null;
-  data: {
-    link: string;
-    description: string;
-    title: string;
-    image: string;
-    posts: IPost[] | null;
-  };
+}
+
+export interface IDetailNews {
+  link: string;
+  description: string;
+  title: string;
+  image: string;
+  posts: IPost[] | null;
 }

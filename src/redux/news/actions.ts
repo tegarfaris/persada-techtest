@@ -14,3 +14,17 @@ export const REQUEST_GET_NEWS = createAsyncThunk(
     }
   }
 );
+
+export const REQUEST_GET_DETAIL_BY_PATH = createAsyncThunk(
+  "get/detail-by-path",
+  async (path: string, { rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `https://api-berita-indonesia.vercel.app${path}`
+      );
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(err);
+    }
+  }
+);
